@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+app:
+  rag:
+    csv-path: Amazon_Reviews.csv
+    max-ingest-rows: 2000
+    ingest-on-startup: true
+    chunk-size: 500
+    chunk-overlap: 80
+    min-score: 0.45
+
+logging:
+  level:
+    com.complaints.analyzer: INFO

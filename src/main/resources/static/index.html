@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Common Complaint Analyzer — Retrieval</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/retrieval.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-inner">
+                <div class="brand">
+                    <span class="brand-mark" aria-hidden="true"></span>
+                    <div>
+                        <h1>Common Complaint Analyzer</h1>
+                        <p class="tagline">Semantic retrieval over Amazon reviews (RAG index)</p>
+                    </div>
+                </div>
+                <div class="status-pill" id="healthStatus" data-state="unknown" role="status" aria-live="polite">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span class="status-label">Checking index…</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="search-panel" aria-labelledby="search-heading">
+                <h2 id="search-heading" class="visually-hidden">Search reviews</h2>
+                <form class="search-form" id="searchForm" novalidate>
+                    <label class="field query-field">
+                        <span class="field-label">Your question or keywords</span>
+                        <textarea
+                            id="queryInput"
+                            name="q"
+                            rows="3"
+                            required
+                            placeholder="e.g. What complaints mention late delivery or missing packages?"
+                            autocomplete="off"
+                        ></textarea>
+                    </label>
+                    <div class="field-row">
+                        <label class="field compact">
+                            <span class="field-label">Max results</span>
+                            <input type="number" id="maxResults" name="maxResults" value="8" min="1" max="50" step="1">
+                        </label>
+                        <label class="field compact">
+                            <span class="field-label">Min score (0–1)</span>
+                            <input type="number" id="minScore" name="minScore" value="" min="0" max="1" step="0.05" placeholder="Server default">
+                        </label>
+                        <div class="actions">
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                <span class="btn-text">Search</span>
+                                <span class="btn-spinner" hidden aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <p class="hint">Uses the same embedding space as ingestion: query → vector → top matching chunks from the store.</p>
+            </section>
+
+            <section class="results-section" aria-live="polite" aria-busy="false" id="resultsSection">
+                <div class="results-header">
+                    <h2>Results</h2>
+                    <span class="results-meta" id="resultsMeta"></span>
+                </div>
+                <div id="alert" class="alert" hidden role="alert"></div>
+                <ul class="result-list" id="resultList"></ul>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Backend: <code>GET /api/v1/search</code> · <code>GET /api/v1/health</code></p>
+        </footer>
+    </div>
+    <script src="/js/retrieval.js" type="module"></script>
+</body>
+</html>
